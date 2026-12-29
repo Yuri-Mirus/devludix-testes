@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevLudix | Hub de Testes e Feedback</title>
+<meta name="description" content="Hub oficial de testes da DevLudix. Jogue, avalie, reporte bugs e ajude a melhorar os jogos.">
+<meta property="og:title" content="DevLudix | Hub de Testes">
+<meta property="og:description" content="Criação de Jogos • Dev • Vibecoding • IA">
+<meta property="og:image" content="assets/banner-devludix.webp">
+<link rel="icon" href="assets/icone-devludix.jpg">
+<style>
+:root{--bg:#05051a;--bg2:#0a0a2e;--card:#101038;--card2:#151545;--line:#2a2a6e;--text:#f4f6ff;--muted:#aab3e8;--cyan:#00e5ff;--blue:#2979ff;--purple:#7c4dff;--pink:#ff2fb3;--green:#00e676;--yellow:#ffd740;--red:#ff5252;--grad:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple),var(--pink));--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(0,229,255,.22),transparent 60%),radial-gradient(900px 500px at 90% 0,rgba(255,47,179,.20),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);min-height:100vh}
+a{color:var(--cyan)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1220px,calc(100% - 32px));margin:0 auto}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,5,26,.82);border-bottom:1px solid rgba(124,77,255,.35)}
+.nav{display:flex;align-items:center;gap:16px;padding:10px 0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);margin-right:auto}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:13px;border:1px solid var(--line)}
+.brand b{font-size:23px;letter-spacing:-.5px}.brand b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap}.navlinks button{background:transparent;border:0;color:var(--muted);padding:10px 12px;border-radius:11px;font-weight:700}.navlinks button:hover,.navlinks button.active{color:#fff;background:rgba(124,77,255,.22)}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:850;color:#fff;background:var(--grad);box-shadow:0 8px 28px rgba(124,77,255,.35);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.small{padding:8px 12px;border-radius:10px;font-size:14px}.btn.danger{background:linear-gradient(90deg,#ff1744,#ff6d00)}.btn.green{background:linear-gradient(90deg,#00c853,#00b0ff)}
+.hero{padding:26px 0 8px}.hero-card{position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(0,229,255,.35);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.hero-card img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.hero-overlay{position:absolute;inset:auto 0 0 0;padding:70px 28px 24px;background:linear-gradient(transparent,rgba(3,3,20,.94));display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.hero-overlay h1{margin:0;font-size:clamp(28px,4.5vw,52px);line-height:1.02;max-width:720px}.hero-overlay p{color:#d7dcff;margin:10px 0 0;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat,.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{font-size:30px;display:block}.stat span{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+section{padding:26px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h2{font-size:clamp(26px,3.4vw,40px);margin:0;letter-spacing:-.6px}.sub{color:var(--muted);margin:7px 0 0;max-width:760px;line-height:1.55}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+input,select,textarea{width:100%;background:#08082a;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 13px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.16)}
+textarea{min-height:104px;resize:vertical}label{display:block;font-weight:800;margin:0 0 7px;font-size:14px}label small{color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{overflow:hidden;padding:0;display:flex;flex-direction:column;transition:.2s}.game:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.65)}
+.game .banner{width:100%;aspect-ratio:16/9;object-fit:cover;background:#08082a}.game-body{padding:17px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h3{margin:0;font-size:22px}.game p{color:var(--muted);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{font-size:12px;font-weight:850;padding:5px 9px;border-radius:999px;background:rgba(0,229,255,.13);color:#8ff4ff;border:1px solid rgba(0,229,255,.3)}
+.badge.pink{background:rgba(255,47,179,.13);color:#ff9bd8;border-color:rgba(255,47,179,.35)}.badge.yellow{background:rgba(255,215,64,.13);color:#ffe082;border-color:rgba(255,215,64,.35)}.badge.green{background:rgba(0,230,118,.12);color:#8fffc2;border-color:rgba(0,230,118,.3)}
+.meta{color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.actions .btn{flex:1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step b{font-size:19px}.step p{color:var(--muted);line-height:1.55}.num{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:950;margin-bottom:12px}
+.view{display:none}.view.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}
+.stars{display:flex;gap:4px}.stars button{background:transparent;border:0;font-size:30px;line-height:1;color:#34346e;padding:2px}.stars button.on{color:var(--yellow);text-shadow:0 0 14px rgba(255,215,64,.55)}
+.check{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:13px;border-radius:13px}.check input{width:auto;transform:scale(1.25)}
+.notice{border:1px solid rgba(255,215,64,.45);background:rgba(255,215,64,.09);padding:15px;border-radius:15px;color:#fff3c4;line-height:1.55}
+.success{border-color:rgba(0,230,118,.5);background:rgba(0,230,118,.1);color:#d9ffe8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);padding:11px 15px;border-radius:12px;font-weight:850}.tabs button.active{color:#fff;background:var(--grad);border-color:transparent}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;min-width:820px;background:rgba(8,8,42,.65)}th,td{padding:13px;text-align:left;border-bottom:1px solid rgba(42,42,110,.7);vertical-align:top}th{color:#9beaff;font-size:13px;text-transform:uppercase;letter-spacing:.06em}td{color:#e8ebff}td small{color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:180px 1fr 52px;gap:12px;align-items:center;margin:11px 0}.bar{height:13px;background:#08082a;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grad)}
+.modal{position:fixed;inset:0;background:rgba(2,2,14,.78);backdrop-filter:blur(8px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 12px}.modal.open{display:flex}
+.modal-box{width:min(980px,100%);background:linear-gradient(180deg,#141446,#0a0a30);border:1px solid rgba(0,229,255,.4);border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.modal-box .pad{padding:24px}.modal-banner{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}.close{float:right}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:6px 10px;font-weight:750;font-size:13px}.chip:hover{color:#fff;border-color:var(--cyan)}
+.preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;border:1px solid var(--line);background:#08082a}
+.empty{text-align:center;padding:42px 20px;color:var(--muted)}.empty b{color:#fff;font-size:21px;display:block;margin-bottom:8px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:200;background:#11113f;border:1px solid var(--cyan);color:#fff;padding:15px 18px;border-radius:15px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:none;max-width:min(420px,calc(100% - 36px));line-height:1.45}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:28px 0;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:9px 16px}.kv dt{color:var(--muted);font-weight:800}.kv dd{margin:0;line-height:1.55;white-space:pre-wrap}
+@media(max-width:900px){.grid,.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr 1fr}.hero-card img{aspect-ratio:16/10}}
+@media(max-width:620px){.grid,.steps,.form-grid,.toolbar{grid-template-columns:1fr}.brand small{display:none}.nav{align-items:flex-start}.navlinks{justify-content:flex-end}.hero-overlay{position:static;background:#07072a;padding:20px}.hero-card img{aspect-ratio:16/9}.bar-row{grid-template-columns:110px 1fr 44px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" onclick="showView('home');return false"><img src="assets/icone-devludix.jpg" alt="DevLudix"><span><b>Dev<span>Ludix</span></b><small>Hub de testes</small></span></a>
+<nav class="navlinks">
+<button data-nav="home" onclick="showView('home')">Início</button>
+<button data-nav="feedback" onclick="showView('feedback')">Enviar feedback</button>
+<button data-nav="mine" onclick="showView('mine')">Meus feedbacks</button>
+<button data-nav="dev" onclick="showView('dev')">Área Dev</button>
+</nav></div></header>
+
+<main>
+<!-- HOME / TESTADOR -->
+<div id="view-home" class="view active">
+<div class="wrap hero"><div class="hero-card">
+<img src="assets/banner-devludix.webp" alt="Banner DevLudix">
+<div class="hero-overlay"><div><h1>Teste os jogos da DevLudix e ajude a deixar tudo melhor.</h1><p>Escolha um jogo, jogue a versão de teste e envie nota, opinião, sugestões e bugs com detalhes. Feedback bom é feedback que dá pra corrigir.</p></div>
+<div class="actions" style="min-width:240px"><button class="btn" onclick="document.getElementById('jogos').scrollIntoView({behavior:'smooth'})">Ver jogos em teste</button><button class="btn ghost" onclick="showView('feedback')">Enviar feedback</button></div>
+</div></div>
+<div class="stats" id="homeStats"></div></div>
+
+<section id="jogos"><div class="wrap">
+<div class="section-head"><div><h2>Jogos em teste</h2><p class="sub">Clique em detalhes para ver descrição, controles, versão, bugs conhecidos e o que os devs querem que você teste.</p></div></div>
+<div class="toolbar">
+<input id="searchGame" placeholder="Buscar jogo, estilo ou descrição..." oninput="renderGames()">
+<select id="filterGenre" onchange="renderGames()"><option value="">Todos os estilos</option></select>
+<select id="filterStatus" onchange="renderGames()"><option value="">Todos os status</option><option>Em teste</option><option>Alpha</option><option>Beta</option><option>Pausado</option><option>Lançado</option></select>
+<select id="sortGame" onchange="renderGames()"><option value="featured">Destaques primeiro</option><option value="new">Mais recentes</option><option value="rating">Melhor nota</option><option value="feedback">Mais feedbacks</option><option value="name">Nome A-Z</option></select>
+</div>
+<div id="gamesGrid" class="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="section-head"><div><h2>Como testar do jeito certo</h2><p class="sub">Três passos simples para seu feedback virar correção de verdade.</p></div></div>
+<div class="steps">
+<div class="card step"><div class="num">1</div><b>Jogue a versão indicada</b><p>Confira a versão, a plataforma e o foco do teste na página do jogo antes de começar.</p></div>
+<div class="card step"><div class="num">2</div><b>Anote o que aconteceu</b><p>Se achar bug, anote onde foi, o que você fez antes e se acontece toda vez ou só às vezes.</p></div>
+<div class="card step"><div class="num">3</div><b>Envie nota e detalhes</b><p>Avalie diversão, gameplay, visual e performance. Seja sincero, é isso que ajuda os devs.</p></div>
+</div></div></section>
+</div>
+
+<!-- FEEDBACK -->
+<div id="view-feedback" class="view"><section><div class="wrap">
+<div class="section-head"><div><h2>Enviar feedback</h2><p class="sub">Preencha o máximo que conseguir. Os campos de bug aparecem quando você marca que encontrou um problema.</p></div></div>
+<div id="feedbackSuccess"></div>
+<form class="card" id="feedbackForm" onsubmit="submitFeedback(event)">
+<div class="form-grid">
+<div><label>Seu nome ou apelido *</label><input id="fbTester" required placeholder="Ex: Chronos"></div>
+<div><label>Contato <small>(opcional, WhatsApp/Discord)</small></label><input id="fbContact" placeholder="Para os devs te chamarem se precisarem"></div>
+<div><label>Jogo testado *</label><select id="fbGame" required onchange="updateFeedbackGameInfo()"></select></div>
+<div><label>Versão que você testou</label><input id="fbVersion" placeholder="Ex: 0.3.1"></div>
+<div><label>Onde você jogou?</label><select id="fbDevice" onchange="toggleOtherField('fbDevice','fbDeviceOtherWrap',true)"><option>PC</option><option>Celular Android</option><option>iPhone</option><option>Tablet</option><option>Outro</option></select></div>
+<div id="fbDeviceOtherWrap" style="display:none"><label>Outro onde? Escreva o que é *</label><input id="fbDeviceOther" placeholder="Ex: Steam Deck, TV, notebook da escola"></div>
+<div><label>Navegador / sistema</label><input id="fbBrowser" placeholder="Ex: Chrome no Windows, Safari no iOS"></div>
+<div><label>Tempo jogado</label><select id="fbTime"><option>Menos de 5 minutos</option><option>5 a 15 minutos</option><option>15 a 30 minutos</option><option>30 a 60 minutos</option><option>Mais de 1 hora</option></select></div>
+<div><label>Você recomendaria?</label><select id="fbRecommend"><option>Sim</option><option>Talvez</option><option>Não</option></select></div>
+</div>
+<div id="fbGameInfo" style="margin:16px 0"></div>
+<h3>Suas notas</h3>
+<div class="form-grid" id="ratings"></div>
+<div class="form-grid" style="margin-top:15px">
+<div><label>Dificuldade</label><select id="fbDifficulty"><option>Muito fácil</option><option>Fácil</option><option selected>Na medida</option><option>Difícil</option><option>Muito difícil</option></select></div>
+<div><label>Performance</label><select id="fbPerformanceText" onchange="toggleOtherField('fbPerformanceText','fbPerformanceOtherWrap',true)"><option>Rodou liso</option><option>Travou um pouco</option><option>Travou muito</option><option>Não abriu / fechou sozinho</option><option>Outro</option></select></div>
+<div id="fbPerformanceOtherWrap" style="display:none"><label>Outro problema de performance? Escreva o que é *</label><input id="fbPerformanceOther" placeholder="Ex: esquentou muito, som atrasado"></div>
+<div class="full"><label>O que você achou do jogo? *</label><textarea id="fbComment" required placeholder="Conta sua experiência: o que foi divertido, o que confundiu, o que você mudaria..."></textarea></div>
+<div><label>Ponto mais forte</label><textarea id="fbBest" placeholder="O que mais gostou?"></textarea></div>
+<div><label>Ponto mais fraco</label><textarea id="fbWorst" placeholder="O que mais atrapalhou?"></textarea></div>
+<div class="full"><label>Sugestões</label><textarea id="fbSuggestions" placeholder="Ideias de melhoria, modos, itens, ajustes..."></textarea></div>
+<label class="check full"><input type="checkbox" id="fbHasBug" onchange="toggleBugFields()"> <span><b>Encontrei um bug</b><br><small style="color:var(--muted)">Marque para abrir o relatório completo do bug</small></span></label>
+</div>
+<div id="bugFields" style="display:none;margin-top:15px"><div class="form-grid">
+<div><label>Título do bug *</label><input id="bugTitle" placeholder="Ex: Personagem atravessa a parede da fase 2"></div>
+<div><label>Gravidade</label><select id="bugSeverity"><option>Baixa</option><option selected>Média</option><option>Alta</option><option>Crítica: impede jogar</option></select></div>
+<div><label>Tipo</label><select id="bugType" onchange="toggleOtherField('bugType','bugTypeOtherWrap',true)"><option>Gameplay</option><option>Visual / gráfico</option><option>Som</option><option>Controles</option><option>Performance / travamento</option><option>Texto / tradução</option><option>Salvamento</option><option>Outro</option></select></div>
+<div id="bugTypeOtherWrap" style="display:none"><label>Outro tipo de bug? Escreva o que é *</label><input id="bugTypeOther" placeholder="Ex: bug no login, bug na loja"></div>
+<div><label>Acontece sempre?</label><select id="bugFrequency"><option>Sempre</option><option>Quase sempre</option><option>Às vezes</option><option>Só aconteceu uma vez</option></select></div>
+<div class="full"><label>Como reproduzir? <small>(passo a passo)</small></label><textarea id="bugSteps" placeholder="1. Entrei na fase... 2. Apertei... 3. Aconteceu..."></textarea></div>
+<div><label>O que era para acontecer?</label><textarea id="bugExpected"></textarea></div>
+<div><label>O que aconteceu de verdade?</label><textarea id="bugActual"></textarea></div>
+<div class="full"><label>Link de print ou vídeo <small>(opcional)</small></label><input id="bugMedia" type="url" placeholder="Cole um link de imagem/vídeo se tiver"></div>
+</div></div>
+<div class="actions" style="margin-top:20px"><button class="btn" type="submit">Enviar feedback</button><button class="btn ghost" type="button" onclick="showView('home')">Voltar aos jogos</button></div>
+<p class="sub" style="font-size:13px">Ao enviar, o feedback cai direto no banco de dados da DevLudix no Supabase e os devs veem no painel deles.</p>
+</form>
+</div></section></div>
+
+<!-- MEUS FEEDBACKS -->
+<div id="view-mine" class="view"><section><div class="wrap">
+<div class="section-head"><div><h2>Meus feedbacks</h2><p class="sub">Cópias dos feedbacks que você enviou neste navegador. O original já foi para os devs no Supabase.</p></div>
+<div class="actions"><button class="btn ghost small" onclick="exportMyFeedbacks()">Exportar JSON</button></div></div>
+<div id="myFeedbacks"></div>
+</div></section></div>
+
+<!-- DEV -->
+<div id="view-dev" class="view"><section><div class="wrap">
+<div id="devLogin"></div>
+<div id="devPanel" style="display:none">
+<div class="section-head"><div><h2>Painel dos Devs</h2><p class="sub" id="devWelcome"></p></div>
+<div class="actions"><button class="btn small" onclick="openGameForm()">+ Adicionar jogo</button><button class="btn ghost small" onclick="logoutDev()">Sair</button></div></div>
+<div class="stats" id="devStats"></div>
+<div class="tabs">
+<button data-tab="resumo" class="active" onclick="devTab('resumo')">Resumo</button>
+<button data-tab="jogos" onclick="devTab('jogos')">Jogos</button>
+<button data-tab="feedbacks" onclick="devTab('feedbacks')">Feedbacks e bugs</button>
+<button data-tab="config" onclick="devTab('config')">Configurações e backup</button>
+</div>
+<div id="tab-resumo"></div><div id="tab-jogos" style="display:none"></div>
+<div id="tab-feedbacks" style="display:none"></div><div id="tab-config" style="display:none"></div>
+</div>
+</div></section></div>
+</main>
+
+<!-- MODAL DETALHE -->
+<div class="modal" id="gameModal"><div class="modal-box" id="gameModalContent"></div></div>
+
+<!-- MODAL FORM JOGO -->
+<div class="modal" id="gameFormModal"><div class="modal-box"><div class="pad">
+<button class="btn ghost small close" onclick="closeModal('gameFormModal')">Fechar</button>
+<h2 id="gameFormTitle">Adicionar jogo</h2><p class="sub">Preencha o que tiver. Nome, estilo e descrição curta são o mínimo para publicar no catálogo.</p>
+<form id="gameForm" onsubmit="saveGame(event)" style="margin-top:18px"><input type="hidden" id="gId">
+<div class="form-grid">
+<div><label>Nome do jogo *</label><input id="gName" required placeholder="Ex: Neon Runner"></div>
+<div><label>Estilo / gênero * <small>(escolha ou escreva o seu)</small></label><input id="gGenre" required placeholder="Ex: Plataforma, RPG, Estratégia..." list="genreList" oninput="toggleOtherField('gGenre','gGenreOtherWrap')"><datalist id="genreList"></datalist><div class="chips" id="genreChips"></div></div>
+<div id="gGenreOtherWrap" style="display:none"><label>Outro estilo? Escreva o que é *</label><input id="gGenreOther" placeholder="Ex: Ritmo VR, defesa de torre"></div>
+<div><label>Status</label><select id="gStatus"><option>Em teste</option><option>Alpha</option><option>Beta</option><option>Pausado</option><option>Lançado</option></select></div>
+<div><label>Versão atual</label><input id="gVersion" placeholder="Ex: 0.3.1"></div>
+<div><label>Plataformas</label><input id="gPlatform" placeholder="Ex: PC e celular, navegador"></div>
+<div><label>Publicado por</label><input id="gOwner" readonly style="opacity:.75" title="Definido automaticamente pelo dev logado"><small style="color:var(--muted)">Automático: quem publica fica registrado e não dá para trocar pelo outro dev.</small></div>
+<div class="full"><label>Descrição curta * <small>(aparece no card)</small></label><textarea id="gShort" required maxlength="220" placeholder="Uma ou duas frases que vendem o jogo"></textarea></div>
+<div class="full"><label>Descrição completa</label><textarea id="gLong" placeholder="História, objetivo, como funciona, diferenciais..."></textarea></div>
+<div class="full"><label>Banner do jogo</label><img id="gBannerPreview" class="preview" alt="Prévia do banner">
+<div class="form-grid" style="margin-top:10px"><div><label>Enviar imagem do aparelho</label><input id="gBannerFile" type="file" accept="image/*" onchange="handleBannerFile(event)"></div>
+<div><label>Ou cole o link da imagem</label><input id="gBannerUrl" placeholder="https://..." oninput="setBannerPreview(this.value)"></div></div>
+<small style="color:var(--muted)">Imagem enviada pelo aparelho sobe para o Supabase Storage e aparece para todo mundo. Você também pode colar um link de imagem.</small></div>
+<div><label>Link para jogar</label><input id="gPlayUrl" type="url" placeholder="https://..."></div>
+<div><label>Link para baixar</label><input id="gDownloadUrl" type="url" placeholder="https://..."></div>
+<div><label>Link de vídeo/trailer</label><input id="gTrailerUrl" type="url" placeholder="https://..."></div>
+<div><label>Prazo do teste</label><input id="gDeadline" type="date"></div>
+<div class="full"><label>O que você quer que testem nesta versão?</label><textarea id="gFocus" placeholder="Ex: Testem se a fase 2 está difícil demais e se o salvamento funciona"></textarea></div>
+<div><label>Controles</label><textarea id="gControls" placeholder="Ex: Setas/WASD move, espaço pula, clique atira"></textarea></div>
+<div><label>Requisitos / observações</label><textarea id="gRequirements" placeholder="Ex: Melhor no PC, precisa de som ligado"></textarea></div>
+<div><label>Bugs conhecidos</label><textarea id="gKnownBugs" placeholder="Um por linha, para não reportarem repetido"></textarea></div>
+<div><label>Novidades da versão (changelog)</label><textarea id="gChangelog" placeholder="O que mudou nesta versão"></textarea></div>
+<label class="check"><input type="checkbox" id="gFeatured"> <span><b>Destaque</b><br><small style="color:var(--muted)">Aparece primeiro no catálogo</small></span></label>
+<label class="check"><input type="checkbox" id="gAccepting" checked> <span><b>Aceitando feedback</b><br><small style="color:var(--muted)">Desmarque para pausar os envios</small></span></label>
+</div>
+<div class="actions" style="margin-top:20px"><button class="btn" type="submit">Salvar jogo</button><button class="btn ghost" type="button" onclick="closeModal('gameFormModal')">Cancelar</button></div>
+</form></div></div></div>
+
+<div class="toast" id="toast"></div>
+<footer><div class="wrap"><span><b style="color:#fff">DevLudix</b> • Criação de Jogos • Dev • Vibecoding • IA</span><span id="footerLinks"></span></div></footer>
+
+<script>
+/* ================= CONFIGURAÇÃO INICIAL =================
+   Troque os usuários e senhas dos 2 devs aqui OU no painel
+   Área Dev > Configurações. Atenção: no GitHub Pages o código
+   é público, então isso é uma trava simples, não segurança real.
+   Nunca use uma senha que você usa em outros lugares. */
+const DEFAULT_STATE={
+ settings:{
+  repoUrl:"", /* Ex: https://github.com/seu-usuario/devludix-testes */
+  communityUrl:"", /* Link do grupo/comunidade, opcional */
+  devs:[
+   {id:"dev1",name:"Dev 1",user:"dev1",pass:"devludix123"},
+   {id:"dev2",name:"Dev 2",user:"dev2",pass:"devludix123"}
+  ]
+ },
+ games:[{
+  id:"exemplo-neon-runner",name:"Neon Runner (exemplo)",genre:"Plataforma",status:"Beta",version:"0.1.0",
+  platform:"Navegador, PC e celular",owner:"Dev 1",
+  short:"Jogo de exemplo para você ver como o catálogo fica. Edite ou apague na Área Dev e coloque o jogo de vocês.",
+  long:"Este é um card de exemplo. Na Área Dev vocês podem trocar nome, banner, estilo, descrição, links, controles, bugs conhecidos e tudo mais.",
+  banner:"assets/arte-principal-horizontal.jpg",playUrl:"",downloadUrl:"",trailerUrl:"",deadline:"",
+  focus:"Testem o formulário de feedback e vejam como ele chega no painel dos devs.",
+  controls:"Exemplo: setas movem, espaço pula.",requirements:"",knownBugs:"",changelog:"Versão inicial de exemplo.",
+  featured:true,accepting:true,createdAt:Date.now()
+ }],
+ feedbacks:[]
+};
+const GENRES=["Plataforma","RPG","Estratégia","Ação","Aventura","Puzzle","Corrida","Tiro","Sobrevivência","Simulação","Idle / Clicker","Terror","MOBA","Cartas","Ritmo","Outro"];
+const RATING_FIELDS=[["geral","Nota geral"],["diversao","Diversão"],["gameplay","Gameplay"],["visual","Visual"],["som","Som"],["controles","Controles"]];
+let state=loadState();
+let currentDev=sessionStorage.getItem("devludix_dev")||"";
+let ratingValues={};
+
+function loadState(){
+ try{const raw=localStorage.getItem("devludix_site_v1");if(raw){const s=JSON.parse(raw);if(s.games&&s.settings)return s;}}catch(e){}
+ return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+function saveState(){try{localStorage.setItem("devludix_site_v1",JSON.stringify(state));}catch(e){toast("Não deu para salvar: o armazenamento do navegador encheu. Use banner por link/caminho assets em vez de imagem enviada.");}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4200);}
+function fmtDate(ts){return new Date(ts).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});}
+function gameById(id){return state.games.find(g=>g.id===id);}
+function feedbacksOf(id){return state.feedbacks.filter(f=>f.gameId===id);}
+function avgRating(id){const fs=feedbacksOf(id).filter(f=>f.ratings&&f.ratings.geral);if(!fs.length)return 0;return fs.reduce((a,f)=>a+Number(f.ratings.geral),0)/fs.length;}
+function starsText(n){if(!n)return "Sem notas ainda";const full=Math.round(n);return "★".repeat(full)+"☆".repeat(5-full)+" "+n.toFixed(1);}
+
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.getElementById("view-"+name).classList.add("active");
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+ if(name==="feedback")fillFeedbackGames();
+ if(name==="mine")renderMine();
+ if(name==="dev")renderDev();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+
+/* ---------- CATÁLOGO ---------- */
+function renderStats(){
+ const openBugs=state.feedbacks.filter(f=>f.bug&&f.status!=="Corrigido"&&f.status!=="Ignorado").length;
+ const all=state.feedbacks.filter(f=>f.ratings&&f.ratings.geral);
+ const avg=all.length?(all.reduce((a,f)=>a+f.ratings.geral,0)/all.length).toFixed(1):"-";
+ const html=`<div class="stat"><b>${state.games.length}</b><span>Jogos no catálogo</span></div>
+ <div class="stat"><b>${state.feedbacks.length}</b><span>Feedbacks neste navegador</span></div>
+ <div class="stat"><b>${avg}</b><span>Nota média geral</span></div>
+ <div class="stat"><b>${openBugs}</b><span>Bugs em aberto</span></div>`;
+ document.getElementById("homeStats").innerHTML=html;
+ const devStats=document.getElementById("devStats");if(devStats)devStats.innerHTML=html;
+}
+function renderGenreFilter(){
+ const sel=document.getElementById("filterGenre");const cur=sel.value;
+ const genres=[...new Set(state.games.map(g=>g.genre).filter(Boolean))].sort();
+ sel.innerHTML='<option value="">Todos os estilos</option>'+genres.map(g=>`<option ${g===cur?"selected":""}>${esc(g)}</option>`).join("");
+}
+function renderGames(){
+ renderStats();renderGenreFilter();
+ const q=(document.getElementById("searchGame").value||"").toLowerCase();
+ const genre=document.getElementById("filterGenre").value;
+ const status=document.getElementById("filterStatus").value;
+ const sort=document.getElementById("sortGame").value;
+ let games=state.games.filter(g=>
+  (!genre||g.genre===genre)&&(!status||g.status===status)&&
+  (!q||(g.name+" "+g.genre+" "+g.short+" "+g.long+" "+(g.publisherName||g.owner||"")).toLowerCase().includes(q)));
+ games.sort((a,b)=>{
+  if(sort==="name")return a.name.localeCompare(b.name);
+  if(sort==="new")return (b.createdAt||0)-(a.createdAt||0);
+  if(sort==="rating")return avgRating(b.id)-avgRating(a.id);
+  if(sort==="feedback")return feedbacksOf(b.id).length-feedbacksOf(a.id).length;
+  return (b.featured?1:0)-(a.featured?1:0)||(b.createdAt||0)-(a.createdAt||0);
+ });
+ const grid=document.getElementById("gamesGrid");
+ if(!games.length){grid.innerHTML=`<div class="card empty full"><b>Nenhum jogo encontrado</b>Tente outra busca ou aguarde os devs publicarem um jogo em teste.</div>`;return;}
+ grid.innerHTML=games.map(g=>`<article class="card game">
+  <img class="banner" src="${esc(g.banner||"assets/arte-principal-horizontal.jpg")}" alt="Banner de ${esc(g.name)}" onerror="this.src='assets/arte-principal-horizontal.jpg'">
+  <div class="game-body">
+   <div class="badges"><span class="badge">${esc(g.genre)}</span><span class="badge pink">${esc(g.status)}</span>${g.version?`<span class="badge yellow">v${esc(g.version)}</span>`:""}${g.featured?'<span class="badge green">Destaque</span>':""}</div>
+   <h3>${esc(g.name)}</h3><p>${esc(g.short)}</p>
+   <div class="meta"><span style="color:var(--yellow);font-weight:850">${starsText(avgRating(g.id))}</span><span>${feedbacksOf(g.id).length} feedback(s)</span></div>
+   <div class="meta"><span>${esc(g.platform||"Plataforma não informada")}</span>${g.deadline?`<span>Até ${esc(g.deadline.split("-").reverse().join("/"))}</span>`:""}</div>
+   <div class="meta"><span>Publicado por <b style="color:#fff">${esc(g.publisherName||g.owner||"DevLudix")}</b></span></div>
+   <div class="actions">
+    <button class="btn small" onclick="openGame('${g.id}')">Detalhes</button>
+    ${g.playUrl?`<a class="btn ghost small" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Jogar</a>`:""}
+    <button class="btn ghost small" ${g.accepting===false?"disabled style='opacity:.45'":""} onclick="goFeedback('${g.id}')">${g.accepting===false?"Feedback pausado":"Avaliar"}</button>
+   </div>
+  </div></article>`).join("");
+}
+function openGame(id){
+ const g=gameById(id);if(!g)return;
+ const fs=feedbacksOf(id);
+ document.getElementById("gameModalContent").innerHTML=`
+ <img class="modal-banner" src="${esc(g.banner||"assets/arte-principal-horizontal.jpg")}" alt="" onerror="this.src='assets/arte-principal-horizontal.jpg'">
+ <div class="pad">
+ <button class="btn ghost small close" onclick="closeModal('gameModal')">Fechar</button>
+ <div class="badges"><span class="badge">${esc(g.genre)}</span><span class="badge pink">${esc(g.status)}</span>${g.version?`<span class="badge yellow">Versão ${esc(g.version)}</span>`:""}</div>
+ <h2 style="margin:12px 0 8px">${esc(g.name)}</h2>
+ <p class="sub" style="margin:0 0 16px">${esc(g.long||g.short)}</p>
+ <dl class="kv">
+  <dt>Nota dos testadores</dt><dd style="color:var(--yellow);font-weight:850">${starsText(avgRating(id))} (${fs.length} feedback(s))</dd>
+  ${g.platform?`<dt>Plataformas</dt><dd>${esc(g.platform)}</dd>`:""}
+  <dt>Publicado por</dt><dd><b>${esc(g.publisherName||g.owner||"DevLudix")}</b></dd>
+  ${g.updatedByName&&g.updatedByName!==(g.publisherName||g.owner)?`<dt>Última edição</dt><dd>${esc(g.updatedByName)}</dd>`:""}
+  ${g.deadline?`<dt>Prazo do teste</dt><dd>${esc(g.deadline.split("-").reverse().join("/"))}</dd>`:""}
+  ${g.focus?`<dt>Foco deste teste</dt><dd>${esc(g.focus)}</dd>`:""}
+  ${g.controls?`<dt>Controles</dt><dd>${esc(g.controls)}</dd>`:""}
+  ${g.requirements?`<dt>Observações</dt><dd>${esc(g.requirements)}</dd>`:""}
+  ${g.knownBugs?`<dt>Bugs conhecidos</dt><dd>${esc(g.knownBugs)}</dd>`:""}
+  ${g.changelog?`<dt>Novidades da versão</dt><dd>${esc(g.changelog)}</dd>`:""}
+ </dl>
+ <div class="actions" style="margin-top:22px">
+  ${g.playUrl?`<a class="btn" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Jogar agora</a>`:""}
+  ${g.downloadUrl?`<a class="btn ghost" href="${esc(g.downloadUrl)}" target="_blank" rel="noopener">Baixar</a>`:""}
+  ${g.trailerUrl?`<a class="btn ghost" href="${esc(g.trailerUrl)}" target="_blank" rel="noopener">Ver vídeo</a>`:""}
+  <button class="btn ${g.playUrl?"ghost":""}" ${g.accepting===false?"disabled style='opacity:.45'":""} onclick="closeModal('gameModal');goFeedback('${g.id}')">${g.accepting===false?"Feedback pausado":"Enviar feedback"}</button>
+  <button class="btn ghost" onclick="copyGameLink('${g.id}')">Copiar link do jogo</button>
+ </div></div>`;
+ document.getElementById("gameModal").classList.add("open");
+}
+function copyGameLink(id){
+ const url=location.origin+location.pathname+"#jogo="+id;
+ navigator.clipboard?.writeText(url).then(()=>toast("Link copiado: "+url)).catch(()=>toast(url));
+}
+function goFeedback(gameId){showView("feedback");setTimeout(()=>{document.getElementById("fbGame").value=gameId;updateFeedbackGameInfo();},50);}
+
+/* ---------- FEEDBACK ---------- */
+function renderRatings(){
+ document.getElementById("ratings").innerHTML=RATING_FIELDS.map(([key,label])=>`
+ <div><label>${label}</label><div class="stars" data-rating="${key}">
+ ${[1,2,3,4,5].map(n=>`<button type="button" aria-label="${label} ${n}" onclick="setRating('${key}',${n})">★</button>`).join("")}
+ </div></div>`).join("");
+}
+function setRating(key,n){
+ ratingValues[key]=n;
+ document.querySelectorAll(`[data-rating="${key}"] button`).forEach((b,i)=>b.classList.toggle("on",i<n));
+}
+function fillFeedbackGames(){
+ const sel=document.getElementById("fbGame");const cur=sel.value;
+ const games=state.games.filter(g=>g.accepting!==false);
+ sel.innerHTML=games.length?games.map(g=>`<option value="${g.id}">${esc(g.name)}${g.version?" (v"+esc(g.version)+")":""}</option>`).join(""):'<option value="">Nenhum jogo aceitando feedback</option>';
+ if(cur&&games.some(g=>g.id===cur))sel.value=cur;
+ const saved=localStorage.getItem("devludix_tester")||"";
+ if(saved&&!document.getElementById("fbTester").value)document.getElementById("fbTester").value=saved;
+ updateFeedbackGameInfo();
+}
+function updateFeedbackGameInfo(){
+ const g=gameById(document.getElementById("fbGame").value);
+ const box=document.getElementById("fbGameInfo");
+ if(!g){box.innerHTML="";return;}
+ if(g.version&&!document.getElementById("fbVersion").value)document.getElementById("fbVersion").value=g.version;
+ box.innerHTML=`<div class="notice" style="border-color:rgba(0,229,255,.45);background:rgba(0,229,255,.08);color:#dff8ff">
+ <b>${esc(g.name)}</b> • ${esc(g.genre)} • ${esc(g.status)}${g.version?" • v"+esc(g.version):""}
+ ${g.focus?`<br><b>Foco do teste:</b> ${esc(g.focus)}`:""}
+ ${g.knownBugs?`<br><b>Bugs já conhecidos:</b> ${esc(g.knownBugs)}`:""}
+ ${g.playUrl?`<br><a href="${esc(g.playUrl)}" target="_blank" rel="noopener">Abrir o jogo em outra aba</a>`:""}</div>`;
+}
+function isOtherValue(value){return /^outr[oa]s?$/i.test(String(value||"").trim());}
+function toggleOtherField(fieldId,wrapId,focus){
+ const field=document.getElementById(fieldId);
+ const wrap=document.getElementById(wrapId);
+ if(!field||!wrap)return;
+ const show=isOtherValue(field.value);
+ wrap.style.display=show?"block":"none";
+ const input=wrap.querySelector("input");
+ if(input){
+  input.required=show;
+  if(show&&focus)setTimeout(()=>input.focus(),50);
+ }
+}
+function specifiedOtherValue(fieldId,otherId,label){
+ const value=document.getElementById(fieldId).value.trim();
+ if(!isOtherValue(value))return value;
+ const other=document.getElementById(otherId).value.trim();
+ if(!other){
+  toast("Você selecionou Outro em "+label+". Escreva o que é.");
+  document.getElementById(otherId).focus();
+  return null;
+ }
+ return "Outro: "+other;
+}
+function specifiedGenreValue(){
+ const value=document.getElementById("gGenre").value.trim();
+ if(!isOtherValue(value))return value;
+ const other=document.getElementById("gGenreOther").value.trim();
+ if(!other){
+  toast("Você selecionou Outro no estilo do jogo. Escreva qual é o estilo.");
+  document.getElementById("gGenreOther").focus();
+  return null;
+ }
+ return other;
+}
+function toggleBugFields(){
+ const on=document.getElementById("fbHasBug").checked;
+ document.getElementById("bugFields").style.display=on?"block":"none";
+ document.getElementById("bugTitle").required=on;
+ toggleOtherField("bugType","bugTypeOtherWrap");
+}
+function feedbackToText(f){
+ const g=gameById(f.gameId);
+ let t=`FEEDBACK DEVLUDIX\nJogo: ${g?g.name:f.gameId}\nTestador: ${f.tester}\nVersão: ${f.version||"-"}\nAparelho: ${f.device} | ${f.browser||"-"}\nTempo jogado: ${f.time}\nRecomenda: ${f.recommend}\nNotas: `+
+ RATING_FIELDS.map(([k,l])=>`${l} ${f.ratings[k]||"-"}/5`).join(", ")+
+ `\nDificuldade: ${f.difficulty}\nPerformance: ${f.performanceText}\n\nO que achou:\n${f.comment}\n\nPonto forte:\n${f.best||"-"}\n\nPonto fraco:\n${f.worst||"-"}\n\nSugestões:\n${f.suggestions||"-"}`;
+ if(f.bug)t+=`\n\nBUG: ${f.bug.title}\nGravidade: ${f.bug.severity} | Tipo: ${f.bug.type} | Frequência: ${f.bug.frequency}\nComo reproduzir:\n${f.bug.steps||"-"}\nEsperado: ${f.bug.expected||"-"}\nAconteceu: ${f.bug.actual||"-"}\nPrint/vídeo: ${f.bug.media||"-"}`;
+ return t;
+}
+function submitFeedback(ev){
+ ev.preventDefault();
+ const gameId=document.getElementById("fbGame").value;
+ if(!gameId){toast("Nenhum jogo selecionado.");return;}
+ if(!ratingValues.geral){toast("Dê pelo menos a nota geral em estrelas.");return;}
+ const hasBug=document.getElementById("fbHasBug").checked;
+ const f={
+  id:uid(),gameId,createdAt:Date.now(),status:"Novo",devNote:"",
+  tester:document.getElementById("fbTester").value.trim(),
+  contact:document.getElementById("fbContact").value.trim(),
+  version:document.getElementById("fbVersion").value.trim(),
+  device:specifiedOtherValue("fbDevice","fbDeviceOther","onde você jogou")||"Outro",
+  browser:document.getElementById("fbBrowser").value.trim(),
+  time:document.getElementById("fbTime").value,
+  recommend:document.getElementById("fbRecommend").value,
+  ratings:{...ratingValues},
+  difficulty:document.getElementById("fbDifficulty").value,
+  performanceText:specifiedOtherValue("fbPerformanceText","fbPerformanceOther","performance")||"Outro",
+  comment:document.getElementById("fbComment").value.trim(),
+  best:document.getElementById("fbBest").value.trim(),
+  worst:document.getElementById("fbWorst").value.trim(),
+  suggestions:document.getElementById("fbSuggestions").value.trim(),
+  bug:hasBug?{
+   title:document.getElementById("bugTitle").value.trim(),
+   severity:document.getElementById("bugSeverity").value,
+   type:specifiedOtherValue("bugType","bugTypeOther","tipo de bug")||"Outro",
+   frequency:document.getElementById("bugFrequency").value,
+   steps:document.getElementById("bugSteps").value.trim(),
+   expected:document.getElementById("bugExpected").value.trim(),
+   actual:document.getElementById("bugActual").value.trim(),
+   media:document.getElementById("bugMedia").value.trim()
+  }:null
+ };
+ state.feedbacks.unshift(f);saveState();
+ localStorage.setItem("devludix_tester",f.tester);
+ const repo=(state.settings.repoUrl||"").replace(/\/$/,"");
+ const g=gameById(gameId);
+ const issueUrl=repo?repo+"/issues/new?title="+encodeURIComponent("[Feedback] "+(g?g.name:"Jogo")+" - "+f.tester+(f.bug?" - Bug: "+f.bug.title:""))+"&body="+encodeURIComponent(feedbackToText(f)):"";
+ document.getElementById("feedbackSuccess").innerHTML=`<div class="notice success" style="margin-bottom:16px">
+ <b>Feedback enviado, valeu ${esc(f.tester)}!</b><br>Ele ficou salvo neste navegador e já aparece em Meus feedbacks.
+ ${issueUrl?`<br><br><a class="btn green small" href="${issueUrl}" target="_blank" rel="noopener">Enviar cópia para os devs no GitHub</a> <small>Abre uma issue já preenchida, é só confirmar. Assim os devs veem de qualquer aparelho.</small>`:""}
+ <br><br><button class="btn ghost small" onclick="copyFeedback('${f.id}')">Copiar feedback</button>
+ <button class="btn ghost small" onclick="showView('mine')">Ver meus feedbacks</button></div>`;
+ ev.target.reset();ratingValues={};renderRatings();toggleBugFields();fillFeedbackGames();renderGames();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function copyFeedback(id){
+ const f=state.feedbacks.find(x=>x.id===id);if(!f)return;
+ navigator.clipboard?.writeText(feedbackToText(f)).then(()=>toast("Feedback copiado. Cole no grupo dos devs se quiser.")).catch(()=>toast("Não deu para copiar automaticamente."));
+}
+function renderMine(){
+ const box=document.getElementById("myFeedbacks");
+ if(!state.feedbacks.length){box.innerHTML=`<div class="card empty"><b>Nenhum feedback ainda</b>Quando você avaliar um jogo, ele aparece aqui.</div>`;return;}
+ box.innerHTML=state.feedbacks.map(f=>{const g=gameById(f.gameId);return `<div class="card" style="margin-bottom:13px">
+ <div class="badges"><span class="badge">${esc(g?g.name:"Jogo removido")}</span><span class="badge pink">${esc(f.status)}</span>${f.bug?`<span class="badge yellow">Bug: ${esc(f.bug.severity)}</span>`:""}</div>
+ <h3 style="margin:11px 0 5px">${esc(f.tester)} <span style="color:var(--yellow)">${starsText(f.ratings.geral)}</span></h3>
+ <p class="sub" style="margin:0">${esc(f.comment)}</p>
+ <p class="meta" style="margin-top:10px"><span>${fmtDate(f.createdAt)}</span><span>${esc(f.device)} • ${esc(f.time)}</span></p>
+ <div class="actions" style="margin-top:12px"><button class="btn ghost small" onclick="copyFeedback('${f.id}')">Copiar</button>
+ <button class="btn danger small" onclick="deleteFeedback('${f.id}')">Apagar</button></div></div>`;}).join("");
+}
+function deleteFeedback(id){
+ if(!confirm("Apagar este feedback deste navegador?"))return;
+ state.feedbacks=state.feedbacks.filter(f=>f.id!==id);saveState();renderMine();renderGames();if(currentDev)renderDevTabs();
+ toast("Feedback apagado.");
+}
+function download(name,content,type){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportMyFeedbacks(){download("devludix-meus-feedbacks.json",JSON.stringify(state.feedbacks,null,2),"application/json");}
+
+/* ---------- DEV: LOGIN ---------- */
+function devById(id){return state.settings.devs.find(d=>d.id===id);}
+function renderDev(){
+ const logged=devById(currentDev);
+ document.getElementById("devLogin").style.display=logged?"none":"block";
+ document.getElementById("devPanel").style.display=logged?"block":"none";
+ if(!logged){
+  document.getElementById("devLogin").innerHTML=`<div class="card" style="max-width:520px;margin:0 auto">
+  <img src="assets/icone-devludix.jpg" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:20px;display:block;margin:0 auto 14px">
+  <h2 style="text-align:center">Área dos Devs</h2>
+  <p class="sub" style="text-align:center;margin:8px auto 18px">Só para os 2 devs da DevLudix. Testador não precisa entrar aqui.</p>
+  <form onsubmit="loginDev(event)">
+   <label>Usuário</label><input id="loginUser" required autocomplete="username" placeholder="dev1 ou dev2" style="margin-bottom:13px">
+   <label>Senha</label><input id="loginPass" type="password" required autocomplete="current-password" placeholder="Senha do dev" style="margin-bottom:16px">
+   <button class="btn" style="width:100%">Entrar no painel</button>
+  </form>
+  <div class="notice" style="margin-top:16px"><b>Primeiro acesso:</b> usuário <b>dev1</b> ou <b>dev2</b>, senha <b>devludix123</b>. Troquem nome, usuário e senha em Configurações assim que entrarem.</div>
+  </div>`;
+  return;
+ }
+ document.getElementById("devWelcome").textContent="Logado como "+logged.name+" ("+logged.user+"). Aqui vocês gerenciam jogos, feedbacks, bugs e configurações.";
+ renderStats();renderDevTabs();
+}
+function loginDev(ev){
+ ev.preventDefault();
+ const u=document.getElementById("loginUser").value.trim().toLowerCase();
+ const p=document.getElementById("loginPass").value;
+ const dev=state.settings.devs.find(d=>d.user.toLowerCase()===u&&d.pass===p);
+ if(!dev){toast("Usuário ou senha incorretos.");return;}
+ currentDev=dev.id;sessionStorage.setItem("devludix_dev",currentDev);
+ toast("Bem-vindo, "+dev.name+"!");renderDev();
+}
+function logoutDev(){currentDev="";sessionStorage.removeItem("devludix_dev");renderDev();toast("Você saiu da área dev.");}
+function devTab(name){
+ ["resumo","jogos","feedbacks","config"].forEach(t=>{
+  document.getElementById("tab-"+t).style.display=t===name?"block":"none";
+ });
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+}
+function renderDevTabs(){renderDevResumo();renderDevJogos();renderDevFeedbacks();renderDevConfig();}
+
+function renderDevResumo(){
+ const box=document.getElementById("tab-resumo");
+ const byStatus=s=>state.feedbacks.filter(f=>f.status===s).length;
+ box.innerHTML=`<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="card"><h3 style="margin-top:0">Nota média por jogo</h3>
+ ${state.games.length?state.games.map(g=>{const a=avgRating(g.id);return `<div class="bar-row"><span>${esc(g.name)}</span><div class="bar"><i style="width:${a/5*100}%"></i></div><b>${a?a.toFixed(1):"-"}</b></div>`;}).join(""):"<p class='sub'>Nenhum jogo cadastrado.</p>"}
+ </div>
+ <div class="card"><h3 style="margin-top:0">Fila de feedback</h3>
+ ${["Novo","Lido","Em correção","Corrigido","Ignorado"].map(s=>`<div class="bar-row"><span>${s}</span><div class="bar"><i style="width:${state.feedbacks.length?byStatus(s)/state.feedbacks.length*100:0}%"></i></div><b>${byStatus(s)}</b></div>`).join("")}
+ <p class="sub">Bugs críticos em aberto: <b style="color:#fff">${state.feedbacks.filter(f=>f.bug&&f.bug.severity.startsWith("Crítica")&&f.status!=="Corrigido").length}</b></p>
+ </div></div>
+ <div class="notice" style="margin-top:16px"><b>Importante sobre o GitHub Pages:</b> ele hospeda só o site, sem banco de dados. Jogo adicionado aqui e feedback enviado ficam salvos no navegador de quem fez. Para o jogo aparecer para todo mundo, cadastre aqui, exporte o backup em Configurações e peça para atualizar o site, ou coloque os dados direto no código. Para feedback chegar de qualquer aparelho, configure o link do repositório em Configurações: o testador envia uma cópia como issue no GitHub.</div>`;
+}
+function renderDevJogos(){
+ const box=document.getElementById("tab-jogos");
+ box.innerHTML=`<div class="actions" style="margin-bottom:14px"><button class="btn small" onclick="openGameForm()">+ Adicionar jogo</button></div>`+
+ (state.games.length?`<div class="table-wrap"><table><thead><tr><th>Jogo</th><th>Publicado por</th><th>Estilo / status</th><th>Nota</th><th>Feedbacks</th><th>Ações</th></tr></thead><tbody>
+ ${state.games.map(g=>`<tr><td><b>${esc(g.name)}</b><br><small>${esc(g.short)}</small></td>
+ <td><b>${esc(g.publisherName||g.owner||"DevLudix")}</b>${g.updatedByName&&g.updatedByName!==(g.publisherName||g.owner)?`<br><small>editado por ${esc(g.updatedByName)}</small>`:""}</td>
+ <td>${esc(g.genre)}<br><small>${esc(g.status)}${g.version?" • v"+esc(g.version):""}</small></td>
+ <td>${avgRating(g.id)?avgRating(g.id).toFixed(1):"-"}</td><td>${feedbacksOf(g.id).length}</td>
+ <td><div class="actions"><button class="btn ghost small" onclick="openGame('${g.id}')">Ver</button>
+ <button class="btn small" onclick="openGameForm('${g.id}')">Editar</button>
+ <button class="btn ghost small" onclick="duplicateGame('${g.id}')">Duplicar</button>
+ <button class="btn danger small" onclick="deleteGame('${g.id}')">Apagar</button></div></td></tr>`).join("")}
+ </tbody></table></div>`:`<div class="card empty"><b>Nenhum jogo cadastrado</b>Clique em Adicionar jogo para publicar o primeiro teste.</div>`);
+}
+function renderDevFeedbacks(){
+ const box=document.getElementById("tab-feedbacks");
+ const gameFilter=box.dataset.game||"",statusFilter=box.dataset.status||"",onlyBugs=box.dataset.bugs==="1";
+ let list=state.feedbacks.filter(f=>(!gameFilter||f.gameId===gameFilter)&&(!statusFilter||f.status===statusFilter)&&(!onlyBugs||f.bug));
+ box.innerHTML=`<div class="toolbar">
+ <select onchange="document.getElementById('tab-feedbacks').dataset.game=this.value;renderDevFeedbacks()">
+  <option value="">Todos os jogos</option>${state.games.map(g=>`<option value="${g.id}" ${gameFilter===g.id?"selected":""}>${esc(g.name)}</option>`).join("")}</select>
+ <select onchange="document.getElementById('tab-feedbacks').dataset.status=this.value;renderDevFeedbacks()">
+  <option value="">Todos os status</option>${["Novo","Lido","Em correção","Corrigido","Ignorado"].map(s=>`<option ${statusFilter===s?"selected":""}>${s}</option>`).join("")}</select>
+ <label class="check"><input type="checkbox" ${onlyBugs?"checked":""} onchange="document.getElementById('tab-feedbacks').dataset.bugs=this.checked?'1':'';renderDevFeedbacks()"> Só com bug</label>
+ <div class="actions"><button class="btn ghost small" onclick="exportFeedbacksCSV()">Exportar CSV</button><button class="btn ghost small" onclick="exportMyFeedbacks()">Exportar JSON</button></div>
+ </div>`+
+ (list.length?list.map(f=>{const g=gameById(f.gameId);return `<div class="card" style="margin-bottom:13px">
+  <div class="badges"><span class="badge">${esc(g?g.name:"Jogo removido")}</span><span class="badge pink">${esc(f.status)}</span>
+  ${f.bug?`<span class="badge yellow">Bug ${esc(f.bug.severity)} • ${esc(f.bug.type)}</span>`:""}<span class="badge green">${esc(f.device)}</span></div>
+  <h3 style="margin:11px 0 4px">${esc(f.tester)} <span style="color:var(--yellow)">${starsText(f.ratings.geral)}</span></h3>
+  <p class="meta"><span>${fmtDate(f.createdAt)}</span><span>Versão ${esc(f.version||"-")} • ${esc(f.time)} • Recomenda: ${esc(f.recommend)}</span>${f.contact?`<span>Contato: ${esc(f.contact)}</span>`:""}</p>
+  <p class="sub">${esc(f.comment)}</p>
+  <p class="sub"><b style="color:#fff">Notas:</b> ${RATING_FIELDS.map(([k,l])=>l+" "+(f.ratings[k]||"-")+"/5").join(" • ")}<br>
+  <b style="color:#fff">Dificuldade:</b> ${esc(f.difficulty)} • <b style="color:#fff">Performance:</b> ${esc(f.performanceText)} (${esc(f.browser||"sem navegador informado")})</p>
+  ${f.best?`<p class="sub"><b style="color:#fff">Ponto forte:</b> ${esc(f.best)}</p>`:""}
+  ${f.worst?`<p class="sub"><b style="color:#fff">Ponto fraco:</b> ${esc(f.worst)}</p>`:""}
+  ${f.suggestions?`<p class="sub"><b style="color:#fff">Sugestões:</b> ${esc(f.suggestions)}</p>`:""}
+  ${f.bug?`<div class="notice" style="margin:12px 0"><b>Bug: ${esc(f.bug.title)}</b> (${esc(f.bug.frequency)})<br>
+   <b>Como reproduzir:</b> ${esc(f.bug.steps||"-")}<br><b>Esperado:</b> ${esc(f.bug.expected||"-")}<br><b>Aconteceu:</b> ${esc(f.bug.actual||"-")}
+   ${f.bug.media?`<br><a href="${esc(f.bug.media)}" target="_blank" rel="noopener">Ver print/vídeo</a>`:""}</div>`:""}
+  ${f.devNote?`<p class="sub"><b style="color:#fff">Anotação dos devs:</b> ${esc(f.devNote)}</p>`:""}
+  <div class="toolbar" style="grid-template-columns:1fr 2fr auto auto;margin:14px 0 0">
+   <select onchange="setFeedbackStatus('${f.id}',this.value)">${["Novo","Lido","Em correção","Corrigido","Ignorado"].map(s=>`<option ${f.status===s?"selected":""}>${s}</option>`).join("")}</select>
+   <input id="note-${f.id}" placeholder="Anotação interna dos devs" value="${esc(f.devNote||"")}">
+   <button class="btn small" onclick="saveDevNote('${f.id}')">Salvar anotação</button>
+   <div class="actions"><button class="btn ghost small" onclick="copyFeedback('${f.id}')">Copiar</button><button class="btn danger small" onclick="deleteFeedback('${f.id}')">Apagar</button></div>
+  </div></div>`;}).join(""):`<div class="card empty"><b>Nenhum feedback neste filtro</b>Quando os testadores enviarem, aparece aqui.</div>`);
+}
+function setFeedbackStatus(id,status){const f=state.feedbacks.find(x=>x.id===id);if(f){f.status=status;saveState();renderStats();renderDevResumo();toast("Status atualizado para "+status+".");}}
+function saveDevNote(id){const f=state.feedbacks.find(x=>x.id===id);if(f){f.devNote=document.getElementById("note-"+id).value.trim();saveState();toast("Anotação salva.");}}
+function exportFeedbacksCSV(){
+ const rows=[["data","jogo","testador","contato","versao","aparelho","nota_geral","diversao","gameplay","visual","som","controles","dificuldade","performance","recomenda","comentario","ponto_forte","ponto_fraco","sugestoes","bug","gravidade","status"]];
+ state.feedbacks.forEach(f=>{const g=gameById(f.gameId);rows.push([fmtDate(f.createdAt),g?g.name:"",f.tester,f.contact,f.version,f.device,f.ratings.geral||"",f.ratings.diversao||"",f.ratings.gameplay||"",f.ratings.visual||"",f.ratings.som||"",f.ratings.controles||"",f.difficulty,f.performanceText,f.recommend,f.comment,f.best,f.worst,f.suggestions,f.bug?f.bug.title:"",f.bug?f.bug.severity:"",f.status]);});
+ const csv=rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+ download("devludix-feedbacks.csv","\ufeff"+csv,"text/csv;charset=utf-8");
+}
+function renderDevConfig(){
+ const s=state.settings;
+ document.getElementById("tab-config").innerHTML=`
+ <form class="card" onsubmit="saveSettings(event)"><h3 style="margin-top:0">Configurações do site</h3>
+ <div class="form-grid">
+ <div><label>Link do repositório no GitHub</label><input id="cfgRepo" type="url" placeholder="https://github.com/usuario/repositorio" value="${esc(s.repoUrl)}">
+ <small style="color:var(--muted)">Com isso, o testador pode enviar o feedback como issue para os devs.</small></div>
+ <div><label>Link da comunidade/grupo</label><input id="cfgCommunity" type="url" placeholder="https://..." value="${esc(s.communityUrl)}"></div>
+ ${s.devs.map((d,i)=>`<div class="card" style="background:rgba(255,255,255,.03)"><h4 style="margin-top:0">Dev ${i+1}</h4>
+  <label>Nome</label><input id="cfgDevName${i}" value="${esc(d.name)}" style="margin-bottom:10px">
+  <label>Usuário</label><input id="cfgDevUser${i}" value="${esc(d.user)}" style="margin-bottom:10px">
+  <label>Senha</label><input id="cfgDevPass${i}" value="${esc(d.pass)}"></div>`).join("")}
+ </div>
+ <div class="notice" style="margin:16px 0">No GitHub Pages qualquer pessoa pode ver o código do site. Use senhas só deste painel, nunca a senha do GitHub, e-mail ou redes sociais.</div>
+ <button class="btn">Salvar configurações</button></form>
+
+ <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Backup e transferência entre os devs</h3>
+ <p class="sub">Exporte o backup completo (jogos, feedbacks e configurações) e mande para o outro dev importar. É assim que vocês sincronizam sem servidor.</p>
+ <div class="actions">
+  <button class="btn small" onclick="exportBackup()">Exportar backup completo</button>
+  <label class="btn ghost small" style="margin:0">Importar backup<input type="file" accept="application/json" style="display:none" onchange="importBackup(event)"></label>
+  <button class="btn ghost small" onclick="exportGamesCode()">Exportar jogos para colar no código</button>
+ </div>
+ <hr style="border-color:var(--line);margin:20px 0">
+ <div class="actions">
+  <button class="btn danger small" onclick="clearFeedbacks()">Apagar todos os feedbacks</button>
+  <button class="btn danger small" onclick="resetSite()">Restaurar site de fábrica</button>
+ </div></div>`;
+}
+function saveSettings(ev){
+ ev.preventDefault();
+ state.settings.repoUrl=document.getElementById("cfgRepo").value.trim();
+ state.settings.communityUrl=document.getElementById("cfgCommunity").value.trim();
+ state.settings.devs.forEach((d,i)=>{
+  d.name=document.getElementById("cfgDevName"+i).value.trim()||d.name;
+  d.user=document.getElementById("cfgDevUser"+i).value.trim()||d.user;
+  d.pass=document.getElementById("cfgDevPass"+i).value||d.pass;
+ });
+ saveState();renderFooter();renderDev();toast("Configurações salvas.");
+}
+function exportBackup(){download("devludix-backup.json",JSON.stringify(state,null,2),"application/json");}
+function exportGamesCode(){
+ download("devludix-jogos.json",JSON.stringify(state.games,null,2),"application/json");
+ toast("Arquivo de jogos exportado. Ele serve para atualizar os jogos padrão do site no código.");
+}
+function importBackup(ev){
+ const file=ev.target.files[0];if(!file)return;
+ file.text().then(text=>{
+  try{const data=JSON.parse(text);
+   if(!data.games||!data.settings)throw new Error("formato");
+   if(!confirm("Importar este backup? Ele substitui jogos, feedbacks e configurações deste navegador."))return;
+   state=data;saveState();renderGames();renderFooter();renderDev();toast("Backup importado com sucesso.");
+  }catch(e){toast("Arquivo inválido. Selecione um backup exportado por este site.");}
+ });
+}
+function clearFeedbacks(){if(confirm("Apagar todos os feedbacks deste navegador?")){state.feedbacks=[];saveState();renderGames();renderDevTabs();toast("Feedbacks apagados.");}}
+function resetSite(){if(confirm("Restaurar tudo de fábrica? Jogos, feedbacks e senhas voltam ao padrão.")){state=JSON.parse(JSON.stringify(DEFAULT_STATE));saveState();logoutDev();renderGames();renderFooter();toast("Site restaurado.");}}
+
+/* ---------- DEV: JOGOS ---------- */
+let bannerData="";
+function setBannerPreview(src){bannerData=src||"";document.getElementById("gBannerPreview").src=bannerData||"assets/arte-principal-horizontal.jpg";}
+function handleBannerFile(ev){
+ const file=ev.target.files[0];if(!file)return;
+ const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{
+  const max=1280;const scale=Math.min(1,max/img.width);
+  const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+  document.getElementById("gBannerUrl").value="";
+  setBannerPreview(canvas.toDataURL("image/jpeg",.82));
+  URL.revokeObjectURL(url);toast("Banner carregado e reduzido para caber no navegador.");
+ };
+ img.src=url;
+}
+function openGameForm(id){
+ const g=id?gameById(id):null;
+ document.getElementById("gameFormTitle").textContent=g?"Editar jogo":"Adicionar jogo";
+ document.getElementById("genreList").innerHTML=GENRES.map(x=>`<option value="${x}">`).join("");
+ document.getElementById("genreChips").innerHTML=GENRES.map(x=>`<button type="button" class="chip" onclick="document.getElementById('gGenre').value='${x}';toggleOtherField('gGenre','gGenreOtherWrap',true)">${x}</button>`).join("");
+ const set=(field,val)=>document.getElementById(field).value=val||"";
+ set("gId",g?.id);set("gName",g?.name);set("gGenre",g?.genre);set("gStatus",g?.status||"Em teste");
+ set("gVersion",g?.version);set("gPlatform",g?.platform);
+ set("gOwner",g?(g.publisherName||g.owner||"DevLudix"):((typeof currentDevProfile!=="undefined"&&currentDevProfile)?currentDevProfile.name:"Você"));
+ set("gGenreOther","");toggleOtherField("gGenre","gGenreOtherWrap");
+ set("gShort",g?.short);set("gLong",g?.long);set("gPlayUrl",g?.playUrl);set("gDownloadUrl",g?.downloadUrl);
+ set("gTrailerUrl",g?.trailerUrl);set("gDeadline",g?.deadline);set("gFocus",g?.focus);set("gControls",g?.controls);
+ set("gRequirements",g?.requirements);set("gKnownBugs",g?.knownBugs);set("gChangelog",g?.changelog);
+ document.getElementById("gFeatured").checked=!!g?.featured;
+ document.getElementById("gAccepting").checked=g?g.accepting!==false:true;
+ document.getElementById("gBannerFile").value="";
+ const banner=g?.banner||"";
+ document.getElementById("gBannerUrl").value=banner.startsWith("data:")?"":banner;
+ setBannerPreview(banner);
+ document.getElementById("gameFormModal").classList.add("open");
+}
+function saveGame(ev){
+ ev.preventDefault();
+ const id=document.getElementById("gId").value||uid();
+ const old=gameById(id);
+ const val=f=>document.getElementById(f).value.trim();
+ const game={
+  id,name:val("gName"),genre:specifiedGenreValue()||val("gGenre"),status:val("gStatus"),version:val("gVersion"),
+  platform:val("gPlatform"),owner:val("gOwner"),short:val("gShort"),long:val("gLong"),
+  banner:bannerData||"assets/arte-principal-horizontal.jpg",
+  playUrl:val("gPlayUrl"),downloadUrl:val("gDownloadUrl"),trailerUrl:val("gTrailerUrl"),
+  deadline:val("gDeadline"),focus:val("gFocus"),controls:val("gControls"),
+  requirements:val("gRequirements"),knownBugs:val("gKnownBugs"),changelog:val("gChangelog"),
+  featured:document.getElementById("gFeatured").checked,
+  accepting:document.getElementById("gAccepting").checked,
+  createdAt:old?old.createdAt:Date.now()
+ };
+ if(old)state.games[state.games.indexOf(old)]=game;else state.games.unshift(game);
+ saveState();closeModal("gameFormModal");renderGames();renderDevTabs();
+ toast(old?"Jogo atualizado.":"Jogo publicado no catálogo deste navegador.");
+}
+function duplicateGame(id){
+ const g=gameById(id);if(!g)return;
+ const copy=JSON.parse(JSON.stringify(g));copy.id=uid();copy.name=g.name+" (cópia)";copy.createdAt=Date.now();
+ state.games.unshift(copy);saveState();renderGames();renderDevTabs();toast("Jogo duplicado.");
+}
+function deleteGame(id){
+ const g=gameById(id);if(!g)return;
+ if(!confirm("Apagar o jogo "+g.name+"? Os feedbacks dele continuam salvos."))return;
+ state.games=state.games.filter(x=>x.id!==id);saveState();renderGames();renderDevTabs();toast("Jogo apagado.");
+}
+function renderFooter(){
+ const links=[];
+ if(state.settings.repoUrl)links.push(`<a href="${esc(state.settings.repoUrl)}" target="_blank" rel="noopener">GitHub</a>`);
+ if(state.settings.communityUrl)links.push(`<a href="${esc(state.settings.communityUrl)}" target="_blank" rel="noopener">Comunidade</a>`);
+ document.getElementById("footerLinks").innerHTML=links.join(" • ");
+}
+
+/* ---------- INÍCIO ---------- */
+renderRatings();renderGames();renderFooter();fillFeedbackGames();
+document.querySelector('[data-nav="home"]').classList.add("active");
+if(location.hash.startsWith("#jogo=")){
+ const id=decodeURIComponent(location.hash.slice(6));
+ if(gameById(id))setTimeout(()=>openGame(id),250);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase-app.js"></script>
+</body>
+</html>
