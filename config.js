@@ -11,8 +11,8 @@
    NUNCA cole aqui a chave service_role.
    ============================================================ */
 window.DEVLUDIX_CONFIG = {
-  SUPABASE_URL: "COLE_AQUI_A_PROJECT_URL",
-  SUPABASE_ANON_KEY: "COLE_AQUI_A_CHAVE_ANON_PUBLIC",
+  SUPABASE_URL: "https://tbydskzwilmuqwwyektb.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_tSWz_JPKGsZ0aJKONsmIcg_t2M0DlT6",
 
   /* Opcional: links que aparecem no rodapé do site */
   REPO_URL: "",
